@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ComicVerse: a loud little corner of the internet for manga, comics, questionable heroes and cursed ramen.">
+  <meta name="theme-color" content="#f7f0dd">
+  <title>ComicVerse — Manga, Mischief &amp; Mildly Cursed Noodles</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 2l7 20 19-9-9 19 20 7-20 7 9 19-19-9-7 20-7-20-19 9 9-19-20-7 20-7-9-19 19 9z' fill='%23ffd43b' stroke='%23141414' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the comic chaos</a>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>ISSUE #42 OUT NOW</span><b>★</b>
+      <span>FREE STICKER INSIDE</span><b>★</b>
+      <span>WARNING: MAY CAUSE SPONTANEOUS COSPLAY</span><b>★</b>
+      <span>MILD SPOILERS, MAXIMUM NOODLES</span><b>★</b>
+      <span>ISSUE #42 OUT NOW</span><b>★</b>
+      <span>FREE STICKER INSIDE</span><b>★</b>
+      <span>WARNING: MAY CAUSE SPONTANEOUS COSPLAY</span><b>★</b>
+      <span>MILD SPOILERS, MAXIMUM NOODLES</span><b>★</b>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="ComicVerse home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 2l7 20 19-9-9 19 20 7-20 7 9 19-19-9-7 20-7-20-19 9 9-19-20-7 20-7-9-19 19 9z" fill="#ffd43b" stroke="#141414" stroke-width="3"/>
+            <text x="32" y="39" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#141414">CV</text>
+          </svg>
+        </span>
+        <span class="brand__text">Comic<span>Verse!</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav">
+        <span class="nav-toggle__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+        Menu
+      </button>
+
+      <nav class="site-nav" id="primaryNav" aria-label="Main navigation">
+        <a href="#categories">Categories</a>
+        <a href="#characters">Characters</a>
+        <a href="#episodes">Episodes</a>
+        <a class="site-nav__cta" href="#reader">Read now <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__dots" aria-hidden="true"></div>
+      <span class="hero__scribble hero__scribble--one" aria-hidden="true">✦</span>
+      <span class="hero__scribble hero__scribble--two" aria-hidden="true">✷</span>
+      <span class="hero__scribble hero__scribble--three" aria-hidden="true">☄</span>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Issue #42 · The Snack-Quest Saga</p>
+          <h1 id="hero-title">
+            <span class="hero__line hero__line--one">WELCOME TO</span>
+            <span class="hero__line hero__line--two">THE WORLD OF</span>
+            <span class="hero__line hero__line--three">COMICS!</span>
+          </h1>
+          <p class="hero__sub">Warning: reading may cause extreme excitement, sudden side quests, and an uncontrollable urge to yell “POW!” in public.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#categories">
+              Explore comics
+              <svg viewBox="0 0 34 18" aria-hidden="true"><path d="M1 9h27M21 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--paper" href="#characters">Meet the crew</a>
+          </div>
+
+          <div class="hero__meta">
+            <span class="rating" aria-label="Rated five stars by people who read comics in the bath">★★★★★</span>
+            <span>4.9 / 5 from 1,337 very normal readers</span>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-label="Kira Storm, ramen swordswoman, holding a bowl of cursed ramen">
+          <span class="bubble bubble--wow" aria-hidden="true">WOW!</span>
+          <span class="bubble bubble--boom" aria-hidden="true">BOOM!</span>
+          <span class="bubble bubble--pow" aria-hidden="true">POW!</span>
+          <span class="issue-burst" aria-hidden="true"><b>ISSUE</b><strong>#42</strong></span>
+
+          <svg class="hero-svg" viewBox="0 0 640 640" role="img" aria-labelledby="hero-art-title hero-art-desc">
+            <title id="hero-art-title">Kira Storm, ramen swordswoman</title>
+            <desc id="hero-art-desc">A black-and-white manga girl with a giant sword and a steaming bowl of ramen. A small black cat sits on her shoulder.</desc>
+            <defs>
+              <pattern id="hero-halftone" width="14" height="14" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="2.2" fill="#141414" opacity=".24"/>
+              </pattern>
+              <pattern id="hero-halftone-red" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="2.2" fill="#ff3b30" opacity=".55"/>
+              </pattern>
+              <clipPath id="hero-sun-clip">
+                <circle cx="322" cy="320" r="246"/>
+              </clipPath>
+            </defs>
+
+            <g class="hero-svg__rays" stroke="#141414" stroke-width="3" opacity=".4">
+              <path d="M47 178L180 260M19 330L171 330M55 482L189 398M594 164L460 255M620 332L470 332M588 492L452 397"/>
+              <path d="M112 54L214 202M531 55L425 204M92 584L218 440M560 582L441 435"/>
+            </g>
+
+            <circle cx="322" cy="320" r="252" fill="#141414"/>
+            <circle cx="322" cy="320" r="244" fill="#ffd43b"/>
+            <circle cx="322" cy="320" r="244" fill="url(#hero-halftone)"/>
+            <g clip-path="url(#hero-sun-clip)" fill="#ff3b30" opacity=".92">
+              <path d="M322 320L98 88l134 10zM322 320L552 79l-54 143zM322 320l254 80-102 88zM322 320l-210 172 37-143z"/>
+            </g>
+            <circle cx="322" cy="320" r="244" fill="none" stroke="#141414" stroke-width="6"/>
+
+            <text x="571" y="183" transform="rotate(90 571 183)" fill="#141414" font-family="'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif" font-size="38" font-weight="700" letter-spacing="5">ラーメン</text>
+            <text x="74" y="440" transform="rotate(-90 74 440)" fill="#141414" font-family="'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif" font-size="26" font-weight="700" letter-spacing="4" opacity=".55">武士道</text>
+
+            <g class="sword">
+              <g transform="rotate(12 506 380)">
+                <path d="M497 124L507 86l10 38v430h-20z" fill="#fffaf0" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M507 100v430" stroke="#141414" stroke-width="2" opacity=".35"/>
+                <rect x="471" y="552" width="72" height="16" rx="4" fill="#141414"/>
+                <rect x="492" y="566" width="30" height="72" rx="7" fill="#ff3b30" stroke="#141414" stroke-width="5"/>
+                <path d="M500 580h14M500 594h14M500 608h14M500 622h14" stroke="#141414" stroke-width="3"/>
+              </g>
+            </g>
+
+            <g class="kira">
+              <path d="M225 322C188 239 202 158 277 118c45-47 130-46 169 12 49 11 71 77 24 113 29 44 9 95-38 111 23 58-36 96-78 80l-95 12c-48 27-98-15-76-68-48-19-47-74 42-56Z" fill="#141414" stroke="#141414" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M255 154L199 95l101 19zM395 119l81-55-24 86zM445 218l99 12-77 46zM215 226l-93 20 63 51zM220 413l-81 49 3-88zM420 413l78 48 7-84z" fill="#141414" stroke="#141414" stroke-width="6"/>
+
+              <path d="M290 424h77l-8 63h-61z" fill="#fffaf0" stroke="#141414" stroke-width="6"/>
+              <path d="M189 608l30-152c21-30 69-44 112-44 49 0 93 16 116 48l24 148z" fill="#fffaf0" stroke="#141414" stroke-width="7"/>
+              <path d="M220 455c24 40 34 94 30 153h-61l30-152c8-11 17-19 27-25z" fill="#141414"/>
+              <path d="M437 455c-20 40-27 94-24 153h48l-24-148c-5-8-10-13-16-18z" fill="#141414"/>
+              <path d="M286 446l38 45 38-45 35 18-30 49 28 73-57 17-14-60-14 60-57-17 29-73-31-49z" fill="#fffaf0" stroke="#141414" stroke-width="5"/>
+
+              <path d="M241 439c-35 14-63 41-77 77l41 20c18-32 36-51 60-63z" fill="#ff3b30" stroke="#141414" stroke-width="6"/>
+              <path d="M399 439c38 10 67 35 82 66l-42 23c-18-32-35-49-62-61z" fill="#ff3b30" stroke="#141414" stroke-width="6"/>
+              <path d="M230 423c30-41 152-41 181 0l11 46c-55 26-150 26-204 0z" fill="#ff3b30" stroke="#141414" stroke-width="7"/>
+              <path d="M260 451l-19 85M386 451l17 84" stroke="#141414" stroke-width="4"/>
+
+              <path d="M243 241c-1-77 151-95 164-15l-10 113c-6 49-34 85-73 85s-68-37-74-85z" fill="#fffaf0" stroke="#141414" stroke-width="7"/>
+              <path d="M410 267c18 4 30 21 27 39-3 17-16 29-33 30" fill="#fffaf0" stroke="#141414" stroke-width="6"/>
+              <path d="M242 272c-18 4-29 21-25 39 4 17 16 29 33 29" fill="#fffaf0" stroke="#141414" stroke-width="6"/>
+              <path d="M416 289c6 1 10 7 8 13s-8 9-13 6M236 289c-6 1-10 7-8 13s8 9 13 6" fill="none" stroke="#141414" stroke-width="3"/>
+
+              <path d="M256 212c35-47 150-50 168 12 9 30-9 53-32 57-9-20-31-26-49-11-11-23-33-25-50-5-16-3-28 4-34 19-23 1-21-19-3-72z" fill="#141414" stroke="#141414" stroke-width="7"/>
+              <path d="M271 237l-21 89-18-71zM379 240l22 85 14-71z" fill="#141414" stroke="#141414" stroke-width="5"/>
+
+              <path d="M270 296c15-14 37-13 51 3" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/>
+              <path d="M334 299c15-15 36-13 50 3" fill="none" stroke="#141414" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="293" cy="322" rx="11" ry="15" fill="#141414"/>
+              <ellipse cx="359" cy="323" rx="11" ry="15" fill="#141414"/>
+              <circle cx="297" cy="317" r="4" fill="#fffaf0"/>
+              <circle cx="363" cy="318" r="4" fill="#fffaf0"/>
+              <path d="M305 349c7 5 23 5 31 0" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+              <path d="M311 369c9 12 25 12 34-1-8-7-24-7-34 1z" fill="#ff3b30" stroke="#141414" stroke-width="4"/>
+              <path d="M251 351l-17 5M383 352l17 6" stroke="#ff3b30" stroke-width="4" stroke-linecap="round"/>
+
+              <g class="cat" transform="translate(435 382)">
+                <path d="M-36 21l8-37 20 19h21l19-20 6 38c17 16 18 48-3 61-26 16-56 16-82 0-19-12-16-45 11-61z" fill="#141414" stroke="#141414" stroke-width="4"/>
+                <path d="M-14 29c4-8 15-8 18 0-2 10-15 10-18 0zM17 29c4-8 15-8 18 0-2 10-15 10-18 0z" fill="#ffd43b" stroke="#141414" stroke-width="2"/>
+                <path d="M6 40l-4 4 4 4 5-4z" fill="#ff3b30"/>
+                <path d="M-28 47h-4M42 47h4M-29 54h-5M43 54h5" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <g class="bowl">
+              <path d="M146 455h161c-4 46-35 80-80 80s-77-34-81-80z" fill="#ff3b30" stroke="#141414" stroke-width="7"/>
+              <path d="M146 455h161" stroke="#141414" stroke-width="7"/>
+              <path d="M165 474c20-16 107-16 124 0" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>
+              <path d="M155 520c43 26 98 25 143 0" fill="none" stroke="#141414" stroke-width="4"/>
+              <path d="M183 447c-6-31 20-54 51-36 22 13 44-8 52 24" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+              <path d="M205 447c-18-25-4-49 16-54M242 447c-2-26 15-44 34-39M280 447c1-20 13-33 28-28" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+              <path d="M168 432l108-49M174 441l113-48" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g class="hero-speech" transform="translate(70 100)">
+              <path d="M16 9h199c18 0 31 13 31 31v65c0 18-13 31-31 31H101l-34 31 7-31H16C-2 136-15 123-15 105V40C-15 22-2 9 16 9z" fill="#fffaf0" stroke="#141414" stroke-width="6"/>
+              <text x="107" y="56" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="31" fill="#141414" letter-spacing="1">MISO</text>
+              <text x="107" y="94" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="35" fill="#ff3b30">HUNGRY!</text>
+            </g>
+
+            <g transform="translate(492 502) rotate(8)">
+              <path d="M-7 0h129l-29 29 24 43H-7z" fill="#ffd43b" stroke="#141414" stroke-width="5"/>
+              <text x="58" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="29" fill="#141414">SLURP!</text>
+            </g>
+
+            <g fill="#141414">
+              <path d="M90 261l11 20 22 4-17 16 4 22-20-11-20 11 4-22-17-16 22-4z"/>
+              <path d="M542 404l7 13 15 2-11 11 3 15-14-7-13 7 3-15-11-11 15-2z"/>
+            </g>
+          </svg>
+
+          <p class="hero__caption"><span>“I came for the plot. I stayed for the snacks.”</span> — Kira Storm</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-strip" aria-label="ComicVerse quick facts">
+      <div class="stat-strip__item"><strong>6</strong><span>wild worlds</span></div>
+      <div class="stat-strip__item"><strong>4</strong><span>questionable heroes</span></div>
+      <div class="stat-strip__item"><strong>1</strong><span>very suspicious cat</span></div>
+      <div class="stat-strip__item"><strong>∞</strong><span>bad decisions</span></div>
+    </div>
+
+    <section class="section categories" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Choose your chaos</p>
+          <h2 id="categories-title">Comic <span class="scribble-underline">categories</span></h2>
+          <p>Six doors. Zero adult supervision. Please do not feed the plot holes.</p>
+          <span class="hand-note hand-note--categories" aria-hidden="true">pick one… or all! ↴</span>
+        </div>
+
+        <div class="category-grid" id="categoryGrid" aria-live="polite">
+          <p class="loading-note">Sharpening pencils…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section characters" id="characters" aria-labelledby="characters-title">
+      <div class="characters__dots" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-heading section-heading--light">
+          <p class="eyebrow eyebrow--yellow"><span class="eyebrow__dot" aria-hidden="true"></span> Meet the mess makers</p>
+          <h2 id="characters-title">The <span class="outline-word">usual</span> suspects</h2>
+          <p>Professionals in theory. Disaster magnets in practice. Best friends by accident.</p>
+          <span class="hand-note hand-note--characters" aria-hidden="true">do not leave them unsupervised ↗</span>
+        </div>
+
+        <div class="character-grid" id="characterGrid" aria-live="polite">
+          <p class="loading-note loading-note--light">Waking up the heroes…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section episodes" id="episodes" aria-labelledby="episodes-title">
+      <div class="container">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Fresh from the printer</p>
+            <h2 id="episodes-title">This week’s <span class="scribble-underline">episodes</span></h2>
+            <p>New chaos, same terrible timing. Read at your own risk. Or ours. Mostly ours.</p>
+          </div>
+          <span class="new-sticker" aria-hidden="true">HOT<br>OFF<br>THE<br>PRESS!</span>
+        </div>
+
+        <p class="table-scroll-hint" aria-hidden="true">Swipe sideways for the full chaos <span>→</span></p>
+        <div class="table-frame">
+          <table>
+            <caption class="sr-only">ComicVerse episodes with episode number, title, description, genre and reader rating</caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Episode</th>
+                <th scope="col">What happens</th>
+                <th scope="col">Vibes</th>
+                <th scope="col">Score</th>
+              </tr>
+            </thead>
+            <tbody id="episodeRows">
+              <tr><td colspan="5" class="loading-note">Summoning episodes…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">* May contain traces of nonsense, dramatic hair and one legally distinct cat.</p>
+      </div>
+    </section>
+
+    <section class="section reader-section" id="reader" aria-labelledby="reader-title">
+      <div class="reader-watermark" aria-hidden="true">READ!</div>
+      <div class="container">
+        <div class="section-heading section-heading--split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> The main event</p>
+            <h2 id="reader-title">Read <span class="scribble-underline scribble-underline--blue">comics</span></h2>
+            <p>Kira ordered the cursed special. The broth ordered her back. It’s getting personal.</p>
+          </div>
+          <span class="read-sticker" aria-hidden="true">NO<br>PEEKING<br>…OKAY,<br>PEEK.</span>
+        </div>
+
+        <div class="reader-layout">
+          <aside class="comic-info" aria-label="Comic details">
+            <div class="cover-thumb">
+              <img id="coverThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Cover of Kira Storm: Ramen and Ruin" width="360" height="504">
+              <span class="cover-thumb__sticker">ISSUE #7</span>
+            </div>
+            <p class="comic-info__kicker">ComicVerse presents</p>
+            <h3 id="comicTitle">Kira Storm: Ramen &amp; Ruin</h3>
+            <p class="comic-info__synopsis" id="comicSynopsis">One sword. One bowl. One deeply cursed broth.</p>
+            <div class="tag-row" id="comicTags"></div>
+            <p class="byline" id="comicByline">Story &amp; art by your friendly neighbourhood gremlin</p>
+            <div class="reader-tip">
+              <span aria-hidden="true">⌨</span>
+              <p><strong>Pro tip:</strong> use the arrow keys to flip pages. The cat will judge you either way.</p>
+            </div>
+          </aside>
+
+          <div class="reader-card">
+            <div class="reader-card__topbar">
+              <span class="reader-card__live"><i aria-hidden="true"></i> Now reading</span>
+              <span id="pageStatus" aria-live="polite">Page 01 / 05</span>
+            </div>
+
+            <div class="page-stage" id="pageStage" tabindex="0" aria-label="Comic page viewer. Use left and right arrow keys to change pages.">
+              <div class="page-paper" id="pagePaper">
+                <img id="comicPage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Comic page 1: Ramen and Ruin" width="800" height="1120">
+              </div>
+              <span class="page-corner page-corner--tl" aria-hidden="true">✦</span>
+              <span class="page-corner page-corner--br" aria-hidden="true">✦</span>
+            </div>
+
+            <p class="page-caption" id="pageCaption">A five-page feast of bad decisions.</p>
+
+            <div class="reader-controls">
+              <button class="page-btn" id="prevPage" type="button" aria-label="Previous comic page">
+                <span aria-hidden="true">←</span> Prev
+              </button>
+              <div class="page-dots" id="pageDots" role="group" aria-label="Jump to comic page"></div>
+              <button class="page-btn page-btn--next" id="nextPage" type="button" aria-label="Next comic page">
+                Next <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-issue" aria-labelledby="next-issue-title">
+      <div class="next-issue__burst" aria-hidden="true">NEXT!</div>
+      <div class="container next-issue__inner">
+        <div>
+          <p class="eyebrow eyebrow--yellow">Coming eventually, probably</p>
+          <h2 id="next-issue-title">Issue #43:<br><span>Even More Chaos</span></h2>
+          <p>Bolt enters a marathon. Accidentally wins. Accidentally sleeps through the awards ceremony.</p>
+        </div>
+        <a class="btn btn--primary btn--big js-coming-soon" href="#footer">Get issue #43 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#home" aria-label="ComicVerse home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 2l7 20 19-9-9 19 20 7-20 7 9 19-19-9-7 20-7-20-19 9 9-19-20-7 20-7-9-19 19 9z" fill="#ffd43b" stroke="#141414" stroke-width="3"/>
+                <text x="32" y="39" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="16" fill="#141414">CV</text>
+              </svg>
+            </span>
+            <span class="brand__text">Comic<span>Verse!</span></span>
+          </a>
+          <p>Manga, mischief and mildly cursed noodles. Printed with love, ink and questionable life choices.</p>
+        </div>
+
+        <form class="newsletter" id="newsletter" novalidate>
+          <label for="newsletterEmail">Join the ComicVerse Club</label>
+          <p>One email a month. At least three terrible puns. Zero corporate energy.</p>
+          <div class="newsletter__row">
+            <input id="newsletterEmail" name="email" type="email" placeholder="hero@example.com" autocomplete="email" required>
+            <button class="btn btn--primary" type="submit">Subscribe!</button>
+          </div>
+          <p class="newsletter__note" id="newsletterNote" role="status"></p>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <nav aria-label="Footer navigation">
+          <a href="#categories">Categories</a>
+          <a href="#characters">Characters</a>
+          <a href="#episodes">Episodes</a>
+          <a href="#reader">Read</a>
+        </nav>
+        <p>© 2026 ComicVerse. Made with too much ramen. <span aria-hidden="true">★</span> <a class="back-top" href="#home">Back to top ↑</a></p>
+      </div>
+
+      <div class="footer-sticker" aria-hidden="true">
+        <svg viewBox="0 0 82 82"><path d="M41 4l7 18 19-8-8 19 19 8-19 7 8 19-19-8-7 19-8-19-19 8 8-19-19-7 19-8-8-19 19 8z" fill="#ffd43b" stroke="#141414" stroke-width="3"/><text x="41" y="46" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="11" fill="#141414">THE END?</text></svg>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

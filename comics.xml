@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<comicverse>
+  <meta>
+    <title>ComicVerse</title>
+    <issue>42</issue>
+    <strapline>Manga, mischief and mildly cursed noodles.</strapline>
+  </meta>
+
+  <categories>
+    <category id="action" name="Action" art="fist" accent="red" sticker="BAM!">
+      <description>Punches, explosions and dramatic hair. Mostly hair.</description>
+    </category>
+    <category id="adventure" name="Adventure" art="compass" accent="yellow" sticker="YAY!">
+      <description>Maps that lie, temples that bite and snacks that save the day.</description>
+    </category>
+    <category id="superhero" name="Superhero" art="mask" accent="blue" sticker="ZAP!">
+      <description>Capes, secret identities and 3am existential crises.</description>
+    </category>
+    <category id="fantasy" name="Fantasy" art="dragon" accent="pink" sticker="OOH!">
+      <description>Dragons with credit scores and swords with strong opinions.</description>
+    </category>
+    <category id="mystery" name="Mystery" art="magnifier" accent="sky" sticker="HUH?">
+      <description>Whodunit? The cat knows. The cat will absolutely not say.</description>
+    </category>
+    <category id="sci-fi" name="Sci-Fi" art="rocket" accent="green" sticker="BZZ!">
+      <description>Space: the final frontier. The Wi-Fi still sucks.</description>
+    </category>
+  </categories>
+
+  <characters>
+    <character id="kira" name="Kira Storm" role="Ramen swordswoman" art="kira" accent="red" file="File 001" tag="Chaotic good">
+      <bio>A legendary blade, a bottomless appetite and absolutely no indoor voice. Kira fights evil for the free lunch.</bio>
+      <quote>I came for the plot. I stayed for the snacks.</quote>
+      <comic>Kira Storm: Ramen &amp; Ruin</comic>
+    </character>
+    <character id="bolt" name="Bolt Nakamura" role="Speedster / napper" art="bolt" accent="yellow" file="File 002" tag="Fast-ish">
+      <bio>The fastest hero in the city, until nap o’clock. Has never once arrived early and blames the concept of time.</bio>
+      <quote>I&apos;ll be there in a flash… after this nap.</quote>
+      <comic>Bolt: Late Again</comic>
+    </character>
+    <character id="mochi" name="Mochi" role="Cat detective" art="mochi" accent="blue" file="File 003" tag="Suspicious">
+      <bio>Private eye. Public nuisance. Solves every case by sitting on the evidence until somebody confesses.</bio>
+      <quote>I have nine lives and zero patience.</quote>
+      <comic>Mochi &amp; the Missing Tuna</comic>
+    </character>
+    <character id="cosmo" name="Captain Cosmo" role="Space himbo" art="cosmo" accent="pink" file="File 004" tag="Certified dad">
+      <bio>Galaxy-famous explorer, part-time dad friend. Once saved a planet, then locked his keys inside the spaceship.</bio>
+      <quote>To infinity! Wait. I forgot my keys.</quote>
+      <comic>Cosmo: Lost in Space</comic>
+    </character>
+  </characters>
+
+  <episodes>
+    <episode number="01" title="Ramen of Destiny" subtitle="Kira Storm #7" rating="9.4" genre="Food fight" accent="red">
+      <description>Kira orders the cursed special. The broth orders her back. It gets personal.</description>
+    </episode>
+    <episode number="02" title="The Fast and the Furriest" subtitle="Bolt #3" rating="9.1" genre="Speedrun" accent="yellow">
+      <description>Bolt challenges a pigeon to a footrace and loses his dignity around lap two.</description>
+    </episode>
+    <episode number="03" title="A Cape Too Far" subtitle="Cosmo #12" rating="8.8" genre="Space opera" accent="blue">
+      <description>Captain Cosmo&apos;s cape gets stuck in an airlock. The airlock files a complaint.</description>
+    </episode>
+    <episode number="04" title="Whiskers &amp; Witnesses" subtitle="Mochi #1" rating="9.7" genre="Cozy noir" accent="sky">
+      <description>Mochi interrogates a goldfish. The goldfish lawyers up. Case closed?</description>
+    </episode>
+    <episode number="05" title="The Moon Ate My Homework" subtitle="Cosmo #13" rating="8.6" genre="Absurd" accent="pink">
+      <description>A tiny moon develops a taste for algebra. Honestly, same.</description>
+    </episode>
+    <episode number="06" title="Final Boss: Monday" subtitle="ComicVerse special" rating="10" genre="Boss rush" accent="red">
+      <description>Every hero versus the most terrifying villain of all. It has a 9am meeting.</description>
+    </episode>
+  </episodes>
+
+  <comics>
+    <comic id="kira-storm" issue="7" pages="5" byline="Story &amp; art by your friendly neighbourhood gremlin" accent="red">
+      <title>Kira Storm: Ramen &amp; Ruin</title>
+      <synopsis>One sword. One bowl. One deeply cursed broth. Kira Storm wanted a quiet dinner. The universe wanted a food fight.</synopsis>
+      <tags>
+        <tag>Sword girl</tag>
+        <tag>Cursed ramen</tag>
+        <tag>Questionable choices</tag>
+      </tags>
+      <pages>
+        <page number="1" type="cover" title="Ramen &amp; Ruin" caption="A five-page feast of bad decisions."/>
+        <page number="2" type="ramen" title="The Cursed Special" caption="Mochi&apos;s Noodle Shack. Tuesday. 7:42 PM."/>
+        <page number="3" type="clash" title="Noodle Chaos" caption="Somewhere between destiny and dinner."/>
+        <page number="4" type="stare" title="The Stare-Off" caption="Two warriors. One spoon. Zero emotional maturity."/>
+        <page number="5" type="finale" title="Same Time Next Tuesday" caption="The end... for now."/>
+      </pages>
+    </comic>
+  </comics>
+</comicverse>
