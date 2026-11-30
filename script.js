@@ -77,6 +77,12 @@ const FALLBACK_XML = `<?xml version="1.0" encoding="UTF-8"?>
     <episode number="06" title="Final Boss: Monday" subtitle="ComicVerse special" rating="10" genre="Boss rush" accent="red">
       <description>Every hero versus the most terrifying villain of all. It has a 9am meeting.</description>
     </episode>
+    <episode number="07" title="Naruto" subtitle="Masashi Kishimoto" rating="9.2" genre="Ninja adventure" accent="yellow" comic="naruto">
+      <description>A hopeful ninja grows from outsider to hero while chasing his dream of becoming Hokage.</description>
+    </episode>
+    <episode number="08" title="Jujutsu Kaisen" subtitle="Gege Akutami" rating="9.3" genre="Dark fantasy" accent="pink" comic="jujutsu-kaisen">
+      <description>A student joins a secret world of sorcerers to face cursed spirits and impossible choices.</description>
+    </episode>
   </episodes>
 
   <comics>
@@ -94,6 +100,40 @@ const FALLBACK_XML = `<?xml version="1.0" encoding="UTF-8"?>
         <page number="3" type="clash" title="Noodle Chaos" caption="Somewhere between destiny and dinner."/>
         <page number="4" type="stare" title="The Stare-Off" caption="Two warriors. One spoon. Zero emotional maturity."/>
         <page number="5" type="finale" title="Same Time Next Tuesday" caption="The end... for now."/>
+    </comic>
+    <comic id="naruto" issue="1" pages="6" byline="Story by Masashi Kishimoto · In-site visual preview" accent="yellow" cover="https://covers.openlibrary.org/b/isbn/9781569319000-L.jpg">
+        <title>Naruto</title>
+        <synopsis>A young ninja-in-training refuses to give up on his dream and the village that once rejected him.</synopsis>
+        <tags>
+          <tag>Ninja</tag>
+          <tag>Adventure</tag>
+          <tag>Never give up</tag>
+        </tags>
+        <pages>
+          <page number="1" type="cover-real" title="Naruto Volume 1 Cover" caption="Volume cover artwork."/>
+          <page number="2" type="preview" title="The Outsider" caption="A young ninja dreams of earning his village's respect."/>
+          <page number="3" type="preview" title="The Promise" caption="Friendship becomes the strength behind the next challenge."/>
+          <page number="4" type="preview" title="The Hokage Road" caption="Every brave step moves the dream closer to reality."/>
+          <page number="5" type="preview" title="Teamwork" caption="No dream grows alone; allies turn small courage into real strength."/>
+          <page number="6" type="preview" title="Next Mission" caption="The journey begins again with a new goal beyond the horizon."/>
+        </pages>
+    </comic>
+    <comic id="jujutsu-kaisen" issue="1" pages="6" byline="Story by Gege Akutami · In-site visual preview" accent="pink" cover="https://covers.openlibrary.org/b/isbn/9781974710027-L.jpg">
+        <title>Jujutsu Kaisen</title>
+        <synopsis>A student enters a hidden battle against curses after gaining a dangerous power.</synopsis>
+        <tags>
+          <tag>Curses</tag>
+          <tag>Sorcerers</tag>
+          <tag>Dark fantasy</tag>
+        </tags>
+        <pages>
+          <page number="1" type="cover-real" title="Jujutsu Kaisen Volume 1 Cover" caption="Volume cover artwork."/>
+          <page number="2" type="preview" title="A Dangerous Meeting" caption="An ordinary student enters the hidden world of curses."/>
+          <page number="3" type="preview" title="The Training" caption="Strength begins with focus, courage and a new responsibility."/>
+          <page number="4" type="preview" title="The Next Mission" caption="A promise becomes the reason to keep fighting."/>
+          <page number="5" type="preview" title="Cursed Energy" caption="Focus turns fear into a weapon against the darkness."/>
+          <page number="6" type="preview" title="No Retreat" caption="Every choice leaves its mark on the road ahead."/>
+        </pages>
       </pages>
     </comic>
   </comics>
@@ -227,29 +267,33 @@ function parseComicverse(xmlText) {
     rating: node.getAttribute("rating") || "?",
     genre: node.getAttribute("genre") || "Comic",
     accent: node.getAttribute("accent") || "red",
+    comic: node.getAttribute("comic") || "",
     description: textOf(node, "description")
   }));
 
-  const comicNode = doc.querySelector("comics > comic");
+  const comicNodes = Array.from(doc.querySelectorAll("comics > comic"));
+  const comics = comicNodes.map((comicNode) => ({
+    id: comicNode.getAttribute("id") || "comic",
+    issue: comicNode.getAttribute("issue") || "1",
+    pages: comicNode.getAttribute("pages") || "1",
+    byline: comicNode.getAttribute("byline") || "",
+    accent: comicNode.getAttribute("accent") || "red",
+    cover: comicNode.getAttribute("cover") || "",
+    title: textOf(comicNode, "title"),
+    synopsis: textOf(comicNode, "synopsis"),
+    tags: Array.from(comicNode.querySelectorAll("tags > tag")).map((tag) => tag.textContent.trim()),
+    pageList: Array.from(comicNode.querySelectorAll("pages > page")).map((page) => ({
+      number: page.getAttribute("number") || "1",
+      type: page.getAttribute("type") || "cover",
+      title: page.getAttribute("title") || "Untitled",
+      caption: page.getAttribute("caption") || ""
+    }))
+  }));
+  const comicNode = comicNodes[0];
   let comic = null;
 
   if (comicNode) {
-    comic = {
-      id: comicNode.getAttribute("id") || "comic",
-      issue: comicNode.getAttribute("issue") || "1",
-      pages: comicNode.getAttribute("pages") || "1",
-      byline: comicNode.getAttribute("byline") || "",
-      accent: comicNode.getAttribute("accent") || "red",
-      title: textOf(comicNode, "title"),
-      synopsis: textOf(comicNode, "synopsis"),
-      tags: Array.from(comicNode.querySelectorAll("tags > tag")).map((tag) => tag.textContent.trim()),
-      pageList: Array.from(comicNode.querySelectorAll("pages > page")).map((page) => ({
-        number: page.getAttribute("number") || "1",
-        type: page.getAttribute("type") || "cover",
-        title: page.getAttribute("title") || "Untitled",
-        caption: page.getAttribute("caption") || ""
-      }))
-    };
+    comic = comics[0];
   }
 
   return {
@@ -261,7 +305,8 @@ function parseComicverse(xmlText) {
     categories,
     characters,
     episodes,
-    comic
+    comic,
+    comics
   };
 }
 
@@ -360,11 +405,14 @@ function renderEpisodes(data) {
 
   body.innerHTML = data.episodes.map((episode) => {
     const accent = accentFor(episode.accent);
+    const title = episode.comic
+      ? `<button class="episode-title episode-title--link" type="button" data-comic="${escapeHtml(episode.comic)}">${escapeHtml(episode.title)} <span aria-hidden="true">↗</span></button>`
+      : `<h3 class="episode-title">${escapeHtml(episode.title)}</h3>`;
     return `
       <tr style="--accent:${accent}">
         <td><span class="ep-badge">${escapeHtml(episode.number)}</span></td>
         <td>
-          <h3 class="episode-title">${escapeHtml(episode.title)}</h3>
+          ${title}
           <span class="episode-subtitle">${escapeHtml(episode.subtitle)}</span>
         </td>
         <td><p class="episode-desc">${escapeHtml(episode.description)}</p></td>
@@ -372,6 +420,18 @@ function renderEpisodes(data) {
         <td><span class="score-chip"><span aria-hidden="true">★</span>${escapeHtml(episode.rating)}</span></td>
       </tr>`;
   }).join("");
+
+  body.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-comic]");
+    if (!button) return;
+    if (typeof readerState.loadComic !== "function") return;
+
+    const selected = data.comics.find((comic) => comic.id === button.dataset.comic);
+    if (!selected) return;
+
+    readerState.loadComic(selected);
+    document.querySelector("#reader")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 /* =========================================================
@@ -1195,7 +1255,28 @@ function buildComicPage(page, index, comic) {
   const total = comic?.pageList?.length || 5;
   let svg = "";
 
-  if (page.type === "cover") {
+  if (page.type === "cover-real" && comic?.cover) {
+    return comic.cover;
+  } else if (page.type === "preview") {
+    const accent = accentFor(comic?.accent);
+    const titleLines = wrapText(comic?.title || "Comic Preview", 18);
+    svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1120" viewBox="0 0 800 1120">
+      <rect width="800" height="1120" fill="${CREAM}"/>
+      <rect x="20" y="20" width="760" height="1080" fill="${WHITE}" stroke="${INK}" stroke-width="8"/>
+      <rect x="20" y="20" width="760" height="150" fill="${INK}"/>
+      <text x="40" y="62" font-family="${MONO_FONT}" font-size="14" font-weight="bold" letter-spacing="3" fill="${YELLOW}">COMICVERSE STORY PREVIEW</text>
+      ${titleLines.map((line, lineIndex) => `<text x="400" y="${112 + lineIndex * 44}" text-anchor="middle" font-family="${DISPLAY_FONT}" font-size="46" fill="${WHITE}">${escapeXml(line)}</text>`).join("")}
+      <rect x="55" y="210" width="690" height="610" fill="${accent}" stroke="${INK}" stroke-width="8"/>
+      ${radialSpeed(400, 515, 24, 90, 350, INK, 0.16)}
+      <circle cx="400" cy="505" r="210" fill="${WHITE}" stroke="${INK}" stroke-width="8"/>
+      <path d="M400 295c-92 0-166 74-166 166s74 166 166 166 166-74 166-166-74-166-166-166zm0 54c62 0 112 50 112 112s-50 112-112 112-112-50-112-112 50-112 112-112z" fill="${accent}" stroke="${INK}" stroke-width="7"/>
+      <path d="M400 350c-20 58-20 250 0 310M345 405c35 20 75 20 110 0M345 605c35-20 75-20 110 0" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>
+      ${dialogue(95, 850, 610, escapeXml(page.title), { fontSize: 28, accent: YELLOW, tail: "left" })}
+      <rect x="55" y="930" width="690" height="120" fill="${INK}"/>
+      <text x="80" y="975" font-family="${MONO_FONT}" font-size="18" font-weight="bold" fill="${WHITE}">${escapeXml(page.caption)}</text>
+      <text x="745" y="1020" text-anchor="end" font-family="${MONO_FONT}" font-size="14" font-weight="bold" letter-spacing="2" fill="${YELLOW}">PAGE ${padNumber(Number(page.number) || index + 1)} / ${padNumber(total)}</text>
+    </svg>`;
+  } else if (page.type === "cover") {
     svg = pageCover(page, total);
   } else if (page.type === "ramen") {
     svg = pageRamen(page, total);
@@ -1243,26 +1324,30 @@ function initReader(data) {
   const bylineNode = document.querySelector("#comicByline");
   const tagsNode = document.querySelector("#comicTags");
 
-  if (titleNode) titleNode.textContent = comic.title;
-  if (synopsisNode) synopsisNode.textContent = comic.synopsis;
-  if (bylineNode) bylineNode.textContent = comic.byline;
-  if (tagsNode) {
-    tagsNode.innerHTML = comic.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+  function loadComic(selectedComic) {
+    if (titleNode) titleNode.textContent = selectedComic.title;
+    if (synopsisNode) synopsisNode.textContent = selectedComic.synopsis;
+    if (bylineNode) bylineNode.textContent = selectedComic.byline;
+    if (tagsNode) {
+      tagsNode.innerHTML = selectedComic.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("");
+    }
+
+    readerState.pages = selectedComic.pageList;
+    readerState.total = selectedComic.pageList.length;
+    readerState.images = selectedComic.pageList.map((page, index) => buildComicPage(page, index, selectedComic));
+
+    if (coverThumb && readerState.images[0]) {
+      coverThumb.src = readerState.images[0];
+      coverThumb.alt = `Cover of ${selectedComic.title}`;
+    }
+
+    pageDots.innerHTML = readerState.pages.map((page, index) => `
+      <button class="page-dot" type="button" data-page="${index}" aria-label="Go to page ${index + 1}: ${escapeHtml(page.title)}">
+        ${index + 1}
+      </button>`).join("");
+
+    setPage(0, false);
   }
-
-  readerState.pages = comic.pageList;
-  readerState.total = comic.pageList.length;
-  readerState.images = comic.pageList.map((page, index) => buildComicPage(page, index, comic));
-
-  if (coverThumb && readerState.images[0]) {
-    coverThumb.src = readerState.images[0];
-    coverThumb.alt = `Cover of ${comic.title}`;
-  }
-
-  pageDots.innerHTML = readerState.pages.map((page, index) => `
-    <button class="page-dot" type="button" data-page="${index}" aria-label="Go to page ${index + 1}: ${escapeHtml(page.title)}">
-      ${index + 1}
-    </button>`).join("");
 
   function setPage(index, animate = true) {
     const nextIndex = Math.max(0, Math.min(index, readerState.total - 1));
@@ -1344,7 +1429,8 @@ function initReader(data) {
   }
 
   readerState.mounted = true;
-  setPage(0, false);
+  readerState.loadComic = loadComic;
+  loadComic(comic);
 }
 
 /* =========================================================

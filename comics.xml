@@ -69,6 +69,12 @@
     <episode number="06" title="Final Boss: Monday" subtitle="ComicVerse special" rating="10" genre="Boss rush" accent="red">
       <description>Every hero versus the most terrifying villain of all. It has a 9am meeting.</description>
     </episode>
+    <episode number="07" title="Naruto" subtitle="Masashi Kishimoto" rating="9.2" genre="Ninja adventure" accent="yellow" comic="naruto">
+      <description>A hopeful ninja grows from outsider to hero while chasing his dream of becoming Hokage.</description>
+    </episode>
+    <episode number="08" title="Jujutsu Kaisen" subtitle="Gege Akutami" rating="9.3" genre="Dark fantasy" accent="pink" comic="jujutsu-kaisen">
+      <description>A student joins a secret world of sorcerers to face cursed spirits and impossible choices.</description>
+    </episode>
   </episodes>
 
   <comics>
@@ -86,6 +92,40 @@
         <page number="3" type="clash" title="Noodle Chaos" caption="Somewhere between destiny and dinner."/>
         <page number="4" type="stare" title="The Stare-Off" caption="Two warriors. One spoon. Zero emotional maturity."/>
         <page number="5" type="finale" title="Same Time Next Tuesday" caption="The end... for now."/>
+      </pages>
+    </comic>
+    <comic id="naruto" issue="1" pages="6" byline="Story by Masashi Kishimoto · In-site visual preview" accent="yellow" cover="https://covers.openlibrary.org/b/isbn/9781569319000-L.jpg">
+      <title>Naruto</title>
+      <synopsis>A young ninja-in-training refuses to give up on his dream and the village that once rejected him.</synopsis>
+      <tags>
+        <tag>Ninja</tag>
+        <tag>Adventure</tag>
+        <tag>Never give up</tag>
+      </tags>
+      <pages>
+        <page number="1" type="cover-real" title="Naruto Volume 1 Cover" caption="Volume cover artwork."/>
+        <page number="2" type="preview" title="The Outsider" caption="A young ninja dreams of earning his village's respect."/>
+        <page number="3" type="preview" title="The Promise" caption="Friendship becomes the strength behind the next challenge."/>
+        <page number="4" type="preview" title="The Hokage Road" caption="Every brave step moves the dream closer to reality."/>
+        <page number="5" type="preview" title="Teamwork" caption="No dream grows alone; allies turn small courage into real strength."/>
+        <page number="6" type="preview" title="Next Mission" caption="The journey begins again with a new goal beyond the horizon."/>
+      </pages>
+    </comic>
+    <comic id="jujutsu-kaisen" issue="1" pages="6" byline="Story by Gege Akutami · In-site visual preview" accent="pink" cover="https://covers.openlibrary.org/b/isbn/9781974710027-L.jpg">
+      <title>Jujutsu Kaisen</title>
+      <synopsis>A student enters a hidden battle against curses after gaining a dangerous power.</synopsis>
+      <tags>
+        <tag>Curses</tag>
+        <tag>Sorcerers</tag>
+        <tag>Dark fantasy</tag>
+      </tags>
+      <pages>
+        <page number="1" type="cover-real" title="Jujutsu Kaisen Volume 1 Cover" caption="Volume cover artwork."/>
+        <page number="2" type="preview" title="A Dangerous Meeting" caption="An ordinary student enters the hidden world of curses."/>
+        <page number="3" type="preview" title="The Training" caption="Strength begins with focus, courage and a new responsibility."/>
+        <page number="4" type="preview" title="The Next Mission" caption="A promise becomes the reason to keep fighting."/>
+        <page number="5" type="preview" title="Cursed Energy" caption="Focus turns fear into a weapon against the darkness."/>
+        <page number="6" type="preview" title="No Retreat" caption="Every choice leaves its mark on the road ahead."/>
       </pages>
     </comic>
   </comics>

@@ -1438,6 +1438,25 @@ tbody td:first-child {
   text-transform: uppercase;
 }
 
+.episode-title--link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.episode-title--link:hover {
+  color: var(--red-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
 .episode-subtitle {
   color: var(--red-dark);
   font-family: var(--mono);
